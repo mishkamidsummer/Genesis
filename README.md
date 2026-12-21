@@ -1,7 +1,11 @@
 # Genesis
 
 **Mishka Midsummer · The Sims 2 · v0.11.0**  
-**Programming languages** · C (C11) and inline x86 assembly for the ASI modules · Python for tests and tooling · Bash for builds
+**Programming languages** · [C (C11)](./independent_face.c) and inline x86 assembly for the ASI modules · Python for tests and tooling · Bash for builds
+
+[English](#english) · [Deutsch](#deutsch)
+
+## English
 
 Give a baby one parent’s nose, the other parent’s mouth and a grandparent’s cheeks. **Choose one relative per feature** or leave any row on **Random**. You can also pick hair and eye genes, choose a skin from the family’s range and keep or change the gender the game picked.
 
@@ -17,10 +21,6 @@ Give a baby one parent’s nose, the other parent’s mouth and a grandparent’
 **Steam Legacy is unsupported.** Pick one ZIP. GitHub’s automatic “Source code” archives are for development.
 
 [Release notes](https://github.com/mishkamidsummer/Genesis/releases/tag/v0.11.0-ini1) · [English INI](./MishkaMidsummer_Genesis.ini) · [Source and offline tests](./Genesis-0.11.0-Source.zip) · [SHA-256](./SHA256SUMS.txt)
-
-> **AI disclosure** · AI generated all mod-specific code, tests and documentation. Mishka Midsummer designed the concept and specified the features. The third-party library and font are credited separately.
->
-> **KI-Hinweis** · Der gesamte mod-spezifische Code, die Tests und die Dokumentation wurden mit KI erstellt. Konzept und Funktionsvorgaben stammen von Mishka Midsummer. Die verwendete Bibliothek und die Schrift sind separat ausgewiesen.
 
 **Compatibility** · Mishka Midsummer has confirmed the mod in game. The updated INI was checked offline with both editions. Back up your neighborhood before installing a new version.
 
@@ -233,3 +233,40 @@ The UC 0.9.2 grandparent build served as a behavior reference. Its full source w
 The themes use the mod’s own Windows controls and colors. They need no extra UI download. MinHook and HDE notices are embedded in every ASI and included in the source. Font provenance is recorded in `FONT_PROVENANCE.txt`. No game executable, capture or save file is included.
 
 Build with Zig 0.13.0 by running `bash build.sh` in the extracted source directory. The `out` folder contains one directory per edition. See `TESTING.md` for the offline tests, required local reference inputs and gameplay checklist.
+
+## Deutsch
+
+Bei der Geburt kannst du für jedes Baby einzeln festlegen, welche Merkmale es erbt. Für alles, was du dem Spiel überlassen möchtest, wählst du **Zufall**.
+
+<details>
+<summary>Vorschau der englischen Dialoge</summary>
+
+<img src="./Genesis-Face-Simple.png" width="600" alt="Gesichtsmerkmale einzeln auswählen">
+
+*Ein Familienmitglied pro Gesichtsmerkmal.*
+
+<img src="./Genesis-Face-Classic.png" width="600" alt="Gesichtszüge zweier Verwandter mischen">
+
+*Optionaler Face Blend mit zwei Verwandten pro Merkmal.*
+
+</details>
+
+- **[Gesicht](#a-face-from-both-sides-of-the-family)** · Wähle für jedes Merkmal ein Eltern- oder Großelternteil. So kann das Baby die Nase der Mutter, den Mund des Vaters und die Wangen der Großmutter erben. Bei einer zufälligen Auswahl kommen standardmäßig nur die Eltern infrage.
+- **[Optionaler Face Blend](#optional-face-blend)** · Mit `Enabled=1` unter `[Blending]` kannst du die Gesichtszüge von zwei Verwandten per Schieberegler mischen. Mit `Enabled=0` wählst du wieder eine Person pro Merkmal.
+- **[Geschlecht](#gender)** · Behalte die Auswahl des Spiels bei oder ändere sie für das jeweilige Baby.
+- **[Haare](#hair-color) und [Augen](#eye-color)** · Wähle je ein Gen von beiden Eltern. Bei gleicher Dominanz kannst du entscheiden, welche Farbe sichtbar wird.
+- **[Haut](#skin-color)** · Der Regler wählt den nächstgelegenen verfügbaren Hautton. Vererbbare [Alien- und Sonderhäute](#alien-and-special-skins) stehen gegebenenfalls separat zur Auswahl.
+
+**Installation**
+
+1. Schließe das Spiel. Sichere deine Nachbarschaft und deine persönlichen Einstellungen. Lade die [ZIP für deine Spielversion](#download--windows-x86) herunter. Unterstützt werden die Ultimate Collection und EA App / Origin Legacy. Steam Legacy wird nicht unterstützt.
+2. Entferne ältere Genesis-Module sowie separate Kopien von Independent Face Inheritance, BirthChoice und BabyGenderChoice aus dem Ordner des ASI-Loaders.
+3. Entpacke alle vier ASI-Dateien und die INI in diesen Ordner. Behalte die Dateinamen bei. Die Dialoge folgen der Spielsprache.
+
+**Update von 0.11.0** · Behalte deine ASIs und setze in `MishkaMidsummer_Genesis.ini` unter `[Blending]` den Wert `Enabled=0`. Starte das Spiel danach neu. Deine übrigen Einstellungen bleiben erhalten.
+
+---
+
+> **AI disclosure** · AI generated all mod-specific code, tests and documentation. Mishka Midsummer designed the concept and specified the features. The third-party library and font are credited separately.
+>
+> **KI-Hinweis** · Der gesamte mod-spezifische Code, die Tests und die Dokumentation wurden mit KI erstellt. Konzept und Funktionsvorgaben stammen von Mishka Midsummer. Die verwendete Bibliothek und die Schrift sind separat ausgewiesen.
