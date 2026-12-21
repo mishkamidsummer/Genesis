@@ -7,7 +7,13 @@
 
 ## English
 
-Give a baby one parent’s nose, the other parent’s mouth and a grandparent’s cheeks. **Choose one relative per feature** or leave any row on **Random**. You can also pick hair and eye genes, choose a skin from the family’s range and keep or change the gender the game picked.
+**Install only the ASIs you want.** Each of the four modules works on its own. You can combine them and use one shared `MishkaMidsummer_Genesis.ini`.
+
+Choose what each baby inherits. At birth, the enabled dialogs appear in this order.
+
+[1. Gender](#gender) → [2. Hair color](#hair-color) → [3. Eye color](#eye-color) → [4. Skin tone](#skin-color) → [5. Facial features](#a-face-from-both-sides-of-the-family)
+
+[Choose your modules](#choices-at-birth) · [Installation](#installation) · [INI settings](#english-ini-reference)
 
 ### Download · Windows x86
 
@@ -16,7 +22,7 @@ Give a baby one parent’s nose, the other parent’s mouth and a grandparent’
 | Ultimate Collection | 1.17.0.66 | **[Download UC](https://github.com/mishkamidsummer/Genesis/releases/download/v0.11.0-ini1/Genesis-0.11.0-UC.zip)** |
 | EA App / Origin Legacy | 1.18.0.189 | **[Download EA / Origin Legacy](https://github.com/mishkamidsummer/Genesis/releases/download/v0.11.0-ini1/Genesis-0.11.0-EA-Legacy.zip)** |
 
-**Updating 0.11.0** · Keep your ASIs. In `MishkaMidsummer_Genesis.ini`, set `Enabled=0` under `[Blending]` and restart the game. This is the only setting that changed. The new downloads include this setting.
+**Already using 0.11.0?** Keep the modules you use. This update only changes the default face menu. For one relative per feature, set `Enabled=0` under `[Blending]` in your existing INI and restart the game.
 
 **Steam Legacy is unsupported.** Pick one ZIP. GitHub’s automatic “Source code” archives are for development.
 
@@ -26,69 +32,20 @@ Give a baby one parent’s nose, the other parent’s mouth and a grandparent’
 
 ## Choices at birth
 
-[Face](#a-face-from-both-sides-of-the-family) · [Optional Face Blend](#optional-face-blend) · [Gender](#gender) · [Hair color](#hair-color) · [Eye color](#eye-color) · [Skin color](#skin-color) · [Alien and special skins](#alien-and-special-skins) · [Installation](#installation) · [INI settings](#english-ini-reference)
+Choose the files for the features you want. Genesis skips disabled dialogs and can skip a choice when the result is already fixed.
 
-Each baby gets a separate set of choices. Leave any trait to the game and choose the others yourself. For example, set `HairColor=0` under `[Dialogs]` to skip hair color every time while keeping eye and skin choices available.
+| Look for this name in the ASI filename | In the game |
+| --- | --- |
+| `GenderChoice` | **1. Gender** · Keep or change the game’s choice for each baby. |
+| `ColorChoice` | **2. Hair color → 3. Eye color → 4. Skin tone** · One ASI with three separately configurable dialogs. |
+| `FacialCustomization` | **5. Facial features** · Choose a relative for each feature or use [Optional Face Blend](#optional-face-blend). |
+| `IndependentFaceInheritance` | **Automatic, no dialog** · Roll cheeks separately from the mouth and cheekbones separately from eye shape, including in Create a Sim. |
+
+**Just the face menu?** Install `FacialCustomization` with the shared INI. The other three ASIs are optional.
+
+**Just eye color?** Install `ColorChoice` with the INI. Under `[Dialogs]`, set `HairColor=0`, `EyeColor=1` and `Skin=0`.
 
 *All previews show the default Classic UI. They use the compiled dialogs with a fictional family and example genetic values. The game language, Windows settings and installed custom content can change what you see.*
-
-## A face from both sides of the family
-
-**The default face menu has one list per feature.** Open the list next to **Nose**, choose a name and repeat for any other features you want to decide. Click **Confirm** to keep your choices. There are no percentages to set.
-
-![Classic face menu showing Mia’s nose, Ava’s brow shape, Leo’s mouth, Ben’s cheeks and two rows left on Random](./Genesis-Face-Simple.png)
-
-In this example, the baby gets **Mia’s nose and jaw**, **Leo’s mouth**, **Ava’s brow shape**, **Ben’s cheeks** and **Lia’s ears**. The game picks a parent separately for eye shape and cheekbones. Eye color has its own [dialog](#eye-color).
-
-### Parents and grandparents
-
-![Classic Nose list open with Random, both parents and four grandparents](./Genesis-Relatives.png)
-
-**P1** and **P2** follow the game’s parent order. Check the names. **GP1a** and **GP1b** are the parents of P1. **GP2a** and **GP2b** are the parents of P2. In German these labels start with **E** and **GE**. The list includes only distinct relatives with usable data. If a face cannot be matched, the game keeps its own result for that feature.
-
-### Random selection
-
-| To do this | Choose |
-| --- | --- |
-| Pick only the nose | Choose a name for **Nose**, leave the other rows on **Random** and click **Confirm**. |
-| Keep some choices and leave the rest to the game | Set just those rows to **Random** and click **Confirm**. By default, the game picks one parent per random row. |
-| Start over with a fully automatic face | Click **Random selection** or close the window with **X**. This discards all choices on the face page. |
-| Skip the face window at every birth | Set `Face=0` under `[Dialogs]`. The same random rules apply. |
-
-Grandparents are available for manual choices by default. To include them in random rolls too, set `IncludeInRandom=1` under `[Grandparents]`. Each automatic row then has a 25% chance of taking one eligible grandparent’s feature. The remaining rolls use the parent rule.
-
-### Independent Face Inheritance
-
-**Independent Face Inheritance is included.** By default, mouth and cheeks have separate lists, as do eye shape and cheekbones. To make either pair share one choice and one random roll, set its switch to `0` under `[FaceRegions]`.
-
-<details>
-<summary>Use six rows instead of eight</summary>
-
-```ini
-[FaceRegions]
-SeparateMouthAndCheeks=0
-SeparateEyesAndCheekbones=0
-```
-
-![Classic face menu with one list for Mouth plus cheeks and another for Eyes plus cheekbones](./Genesis-Linked.png)
-
-Here **Mouth + cheeks** both come from Leo. **Eyes + cheekbones** share one random choice.
-
-</details>
-
-The module also handles independent parent rolls in supported two-parent Create a Sim sessions. It respects both split switches and gives priority to the face dialog’s choices at birth. Grandparent selection and Face Blend are available at birth only. They do not edit existing Sims.
-
-### Optional Face Blend
-
-Use the slider to combine two relatives’ features. To enable it, change `Enabled=0` to `Enabled=1` under `[Blending]` and restart the game. The other settings in that section only apply while Face Blend is on.
-
-![Classic Face Blend menu with a nose from Mia and Leo and cheeks from Ben and Lia](./Genesis-Face-Classic.png)
-
-Choose a relative in **Source A**. Leave **Source B** at **No blend** to keep that feature from A alone. To combine two relatives, choose a different name in B and drag the slider. The example uses **75% Mia and 25% Leo** for the nose and equal shares of Ben and Lia for the cheeks. Two parents, a parent and a grandparent, or two grandparents can contribute to one feature.
-
-**Random** now mixes both parents when `MixParentsOnRandom=1`. Each independent row draws a share from 1% to 99% for parent 2. Set both random bounds to `50` for equal shares. To keep the sliders and have **Random** choose just one parent, set `MixParentsOnRandom=0`. A successful grandparent roll always uses one grandparent.
-
-Genesis combines the 3D coordinates before the game weights each region. Percentages update as you drag. There is no live 3D preview. The relatives’ faces stay unchanged.
 
 ## Gender
 
@@ -153,6 +110,30 @@ Mia has two copies of **Lustre – Amethyst**, so her row is fixed. Choose **Pop
 
 ## Skin color
 
+If the baby can inherit a special skin, **Skin Selection** may appear first. Otherwise, Genesis opens the range slider directly when there’s a choice to make.
+
+### Alien and special skins
+
+A parent can pass on a special skin even when they have a different visible skin.
+
+![Classic Skin Selection menu with Skin Range, Alien or Special Skin, and Random](./Genesis-Skin-Selection.png)
+
+- **Skin Range** opens the numeric slider when a range is available.
+- **Alien / Special Skin** lists installed special skins found in the parents’ genes, including carried genes. Pick one and click **Apply** to use that texture.
+- **Random** leaves the choice automatic and skips the follow-up windows.
+
+<details><summary>Example · Identifying a special skin and configuring geneticized alien skins</summary>
+
+![Classic special skin list showing a fictional Moonstone skin and its identifier](./Genesis-Skin-Special.png)
+
+The identifier in brackets distinguishes skins with similar names. Moonstone and its identifier are fictional examples. If both parents have special skins with no numeric range, the menu omits **Skin Range**. A fixed outcome can skip the menu entirely.
+
+Genesis treats skins with a genetic value of zero or less as special. For a custom alien skin with a positive value, create or edit the optional `MishkaMidsummer_GenesisSkins.ini` beside the ASIs. Under `[AlienSkins]`, enter the skin’s own 36-character GUID followed by `=1` on its own line. Restart the game. This only changes how Genesis classifies that skin. A parent must still carry it.
+
+</details>
+
+### Skin range
+
 Move the slider between the lowest and highest eligible genetic skin values. **Apply** uses the closest available skin. The slider selects an installed texture without blending two skins. Several positions can produce the same result. Custom skins with suitable genetic values can also appear in the range.
 
 ![Classic skin slider with a target of 0.58, a nearest available value of 0.5 and one closest skin](./Genesis-Skin.png)
@@ -165,46 +146,83 @@ Move the slider between the lowest and highest eligible genetic skin values. **A
 
 **Random** or **X** leaves the skin choice automatic. Parents who share the same skin skip the range slider. If only one parent supplies a usable numeric value, the target can be fixed to that value.
 
-### Alien and special skins
+## A face from both sides of the family
 
-When a parent carries an eligible special skin, **Skin Selection** can offer another way to choose the baby’s visible skin. A parent can pass on a special skin even when they have a different visible skin.
+**The default face menu has one list per feature.** Choose a parent or grandparent, or leave the choice to the game. Open the list next to **Nose**, choose a name and repeat for any other features you want to decide. Click **Confirm** to keep your choices. There are no percentages to set.
 
-![Classic Skin Selection menu with Skin Range, Alien or Special Skin, and Random](./Genesis-Skin-Selection.png)
+![Classic face menu showing Mia’s nose, Ava’s brow shape, Leo’s mouth, Ben’s cheeks and two rows left on Random](./Genesis-Face-Simple.png)
 
-- **Skin Range** opens the numeric slider when a range is available.
-- **Alien / Special Skin** lists installed special skins found in the parents’ genes, including carried genes. Pick one and click **Apply** to use that texture.
-- **Random** leaves the choice automatic and skips the follow-up windows.
+In this example, the baby gets **Mia’s nose and jaw**, **Leo’s mouth**, **Ava’s brow shape**, **Ben’s cheeks** and **Lia’s ears**. The game picks a parent separately for eye shape and cheekbones. Eye color has its own [dialog](#eye-color).
+
+### Parents and grandparents
+
+![Classic Nose list open with Random, both parents and four grandparents](./Genesis-Relatives.png)
+
+**P1** and **P2** follow the game’s parent order. Check the names. **GP1a** and **GP1b** are the parents of P1. **GP2a** and **GP2b** are the parents of P2. In German these labels start with **E** and **GE**. The list includes only distinct relatives with usable data. If a face cannot be matched, the game keeps its own result for that feature.
+
+### Random selection
+
+| To do this | Choose |
+| --- | --- |
+| Pick only the nose | Choose a name for **Nose**, leave the other rows on **Random** and click **Confirm**. |
+| Keep some choices and leave the rest to the game | Set just those rows to **Random** and click **Confirm**. By default, the game picks one parent per random row. |
+| Start over with a fully automatic face | Click **Random selection** or close the window with **X**. This discards all choices on the face page. |
+| Skip the face window at every birth | Set `Face=0` under `[Dialogs]`. The same random rules apply. |
+
+Grandparents are available for manual choices by default. To include them in random rolls too, set `IncludeInRandom=1` under `[Grandparents]`. Each automatic row then has a 25% chance of taking one eligible grandparent’s feature. The remaining rolls use the parent rule.
+
+### Optional Face Blend
+
+Face Blend is an alternative layout for the same face dialog. Use the slider to combine two relatives’ features. To enable it, change `Enabled=0` to `Enabled=1` under `[Blending]` and restart the game. The other settings in that section only apply while Face Blend is on.
+
+![Classic Face Blend menu with a nose from Mia and Leo and cheeks from Ben and Lia](./Genesis-Face-Classic.png)
+
+Choose a relative in **Source A**. Leave **Source B** at **No blend** to keep that feature from A alone. To combine two relatives, choose a different name in B and drag the slider. The example uses **75% Mia and 25% Leo** for the nose and equal shares of Ben and Lia for the cheeks. Two parents, a parent and a grandparent, or two grandparents can contribute to one feature.
+
+**Random** now mixes both parents when `MixParentsOnRandom=1`. Each independent row draws a share from 1% to 99% for parent 2. Set both random bounds to `50` for equal shares. To keep the sliders and have **Random** choose just one parent, set `MixParentsOnRandom=0`. A successful grandparent roll always uses one grandparent.
+
+Genesis combines the 3D coordinates before the game weights each region. Percentages update as you drag. There is no live 3D preview. The relatives’ faces stay unchanged.
+
+### Independent Face Inheritance
+
+**This optional ASI runs in the background.** It can roll cheeks and cheekbones independently at birth and in supported two-parent Create a Sim sessions. It works on its own. If you also install `FacialCustomization`, your choices in the face dialog take priority.
+
+By default, the face dialog has separate lists for mouth and cheeks, and for eye shape and cheekbones. To make either pair share one choice and one random roll, set its switch to `0` under `[FaceRegions]`.
 
 <details>
-<summary>Example · Identifying a special skin and configuring geneticized alien skins</summary>
+<summary>Use six rows instead of eight</summary>
 
-![Classic special skin list showing a fictional Moonstone skin and its identifier](./Genesis-Skin-Special.png)
+```ini
+[FaceRegions]
+SeparateMouthAndCheeks=0
+SeparateEyesAndCheekbones=0
+```
 
-The identifier in brackets distinguishes skins with similar names. Moonstone and its identifier are fictional examples. If both parents have special skins with no numeric range, the menu omits **Skin Range**. A fixed outcome can skip the menu entirely.
+![Classic face menu with one list for Mouth plus cheeks and another for Eyes plus cheekbones](./Genesis-Linked.png)
 
-Genesis treats skins with a genetic value of zero or less as special. For a custom alien skin with a positive value, create or edit the optional `MishkaMidsummer_GenesisSkins.ini` beside the ASIs. Under `[AlienSkins]`, enter the skin’s own 36-character GUID followed by `=1` on its own line. Restart the game. This only changes how Genesis classifies that skin. A parent must still carry it.
+Here **Mouth + cheeks** both come from Leo. **Eyes + cheekbones** share one random choice.
 
 </details>
 
+The same two switches apply to automatic inheritance in Create a Sim. Grandparent selection and Face Blend are available at birth only. They do not edit existing Sims.
+
 ## Installation
 
-1. Close the game. Download the ZIP for your edition above. A working ASI loader is required separately.
-2. Remove older Genesis, Independent Face Inheritance, BirthChoice, BabyGenderChoice and diagnostic ASIs from the active loader folder. Keep backups of custom INIs.
-3. Extract the **four ASIs and one English INI** into that same loader folder. Keep their filenames. The package Downloads folder does not load ASIs. Existing custom `MishkaMidsummer_GenesisSkins.ini` entries can stay.
-4. Choose settings in `MishkaMidsummer_Genesis.ini`. The dialogs follow the game language in English or German. Restart the game after changes.
-
-| Module | Purpose |
-| --- | --- |
-| FacialCustomization | One relative per feature at birth, with optional Face Blend |
-| IndependentFaceInheritance | Independent cheek and cheekbone inheritance in eligible two-parent faces |
-| ColorChoice | Hair, eye and skin choices |
-| GenderChoice | Gender prompt for each baby |
+1. Close the game and back up your neighborhood and custom settings. Download the ZIP for your edition. You need a working ASI loader.
+2. Open the ZIP and copy **only your chosen ASIs** and **one** `MishkaMidsummer_Genesis.ini` into your ASI loader’s folder. Keep the filenames unchanged. If you already have this INI, keep your settings. An existing `MishkaMidsummer_GenesisSkins.ini` can stay.
+3. When updating, remove old Genesis modules you no longer want and avoid duplicate copies. Use only one copy of Independent Face Inheritance. If you install `GenderChoice`, remove any separate BirthChoice or BabyGenderChoice ASI. Remove old diagnostic ASIs.
+4. Start the game. Dialogs follow the game language in English or German. Restart the game after changing the INI.
 
 ## English INI reference
 
-Defaults below refer to the **included INI**. Keep it beside the ASIs. Without a valid `[Blending]` / `Enabled` entry, the original 0.11.0 modules fall back to sliders. Leave `Enabled=1` under `[Grandparents]` to keep grandparents available.
+Each setting applies only when its module is installed. Defaults below refer to the **included INI**. Keep it beside the ASIs. Without a valid `[Blending]` / `Enabled` entry, the original 0.11.0 modules fall back to sliders. Leave `Enabled=1` under `[Grandparents]` to keep grandparents available.
+
+<details>
+<summary>Choose a theme</summary>
 
 The previews above show **Classic**. All four themes are included in each download. Edit `Theme=Classic` under `[UI]` and restart the game to change the look of every Genesis dialog. Theme names are case-insensitive. Missing or unknown values use Classic.
+
+</details>
 
 | Section | Key | Default | Effect |
 | --- | --- | --- | --- |
@@ -236,14 +254,55 @@ Build with Zig 0.13.0 by running `bash build.sh` in the extracted source directo
 
 ## Deutsch
 
-Bei der Geburt kannst du für jedes Baby einzeln festlegen, welche Merkmale es erbt. Für alles, was du dem Spiel überlassen möchtest, wählst du **Zufall**.
+**Du musst nicht alle vier ASI-Dateien installieren.** Jedes Modul funktioniert einzeln. Du kannst die Module frei kombinieren. Für alle zusammen genügt eine `MishkaMidsummer_Genesis.ini`.
+
+Bei der Geburt erscheinen die Dialoge für jedes Baby in dieser Reihenfolge. Deaktivierte Dialoge entfallen. Steht das Ergebnis schon fest, kann das Spiel die entsprechende Auswahl überspringen.
+
+[1. Geschlecht](#gender) → [2. Haarfarbe](#hair-color) → [3. Augenfarbe](#eye-color) → [4. Hautton](#skin-color) → [5. Gesichtszüge](#a-face-from-both-sides-of-the-family)
+
+| Name in der ASI-Datei | Funktion im Spiel |
+| --- | --- |
+| `GenderChoice` | **1. Geschlecht** · Behalte die Auswahl des Spiels bei oder ändere sie für jedes Baby einzeln. |
+| `ColorChoice` | **2. Haarfarbe → 3. Augenfarbe → 4. Hautton** · Eine ASI mit drei einzeln einstellbaren Dialogen. |
+| `FacialCustomization` | **5. Gesichtszüge** · Wähle für jedes Merkmal eine Person aus der Familie oder mische die Merkmale zweier Verwandter mit [Face Blend](#optional-face-blend). |
+| `IndependentFaceInheritance` | **Automatisch, ohne Fenster** · Wangen werden unabhängig vom Mund vererbt, Wangenknochen unabhängig von der Augenform. Das gilt auch im CAS. |
+
+**Nur die Gesichtsauswahl?** Dafür reichen `FacialCustomization` und die gemeinsame INI.
+
+**Nur die Augenfarbe?** Installiere `ColorChoice` mit der INI. Setze unter `[Dialogs]` die Werte `HairColor=0`, `EyeColor=1` und `Skin=0`.
+
+### So läuft die Auswahl bei der Geburt ab
+
+1. **Geschlecht** · Behalte die Auswahl des Spiels bei oder ändere sie. Bei Zwillingen entscheidest du für jedes Baby einzeln.
+2. **Haarfarbe** · Wähle von jedem Elternteil ein Gen. Bei gleicher Dominanz kannst du entscheiden, welche Haarfarbe sichtbar wird.
+3. **Augenfarbe** · Hier wählst du ebenfalls je ein Gen pro Elternteil. Die Augenform folgt erst bei den Gesichtszügen.
+4. **Hautton** · Wenn [Alien- oder Sonderhäute](#alien-and-special-skins) vererbt werden können, erscheint gegebenenfalls zuerst ein Auswahlmenü. Der Regler wählt den verfügbaren Hautton, der deinem Zielwert am nächsten liegt.
+5. **Gesichtszüge** · Das Baby kann die Nase der Mutter, den Mund des Vaters und die Wangen der Großmutter erben. Bei **Zufall** wählt das Spiel standardmäßig ein Elternteil pro Merkmal aus.
+
+**Optionaler Face Blend** · Mit `Enabled=1` unter `[Blending]` kannst du im selben Gesichtsdialog die Merkmale zweier Verwandter per Schieberegler mischen. Mit `Enabled=0` wählst du wieder eine Person pro Merkmal.
 
 <details>
-<summary>Vorschau der englischen Dialoge</summary>
+<summary>Vorschau der englischen Dialoge in Spielreihenfolge</summary>
+
+<img src="./Genesis-Gender.png" width="600" alt="Geschlecht beibehalten oder ändern">
+
+*1. Geschlecht.*
+
+<img src="./Genesis-Hair.png" width="600" alt="Haargene beider Eltern auswählen">
+
+*2. Haarfarbe.*
+
+<img src="./Genesis-Eyes.png" width="600" alt="Vererbte und sichtbare Augenfarbe wählen">
+
+*3. Augenfarbe.*
+
+<img src="./Genesis-Skin.png" width="600" alt="Hautton innerhalb der verfügbaren Spanne wählen">
+
+*4. Hautton.*
 
 <img src="./Genesis-Face-Simple.png" width="600" alt="Gesichtsmerkmale einzeln auswählen">
 
-*Ein Familienmitglied pro Gesichtsmerkmal.*
+*5. Ein Familienmitglied pro Gesichtsmerkmal.*
 
 <img src="./Genesis-Face-Classic.png" width="600" alt="Gesichtszüge zweier Verwandter mischen">
 
@@ -251,19 +310,14 @@ Bei der Geburt kannst du für jedes Baby einzeln festlegen, welche Merkmale es e
 
 </details>
 
-- **[Gesicht](#a-face-from-both-sides-of-the-family)** · Wähle für jedes Merkmal ein Eltern- oder Großelternteil. So kann das Baby die Nase der Mutter, den Mund des Vaters und die Wangen der Großmutter erben. Bei einer zufälligen Auswahl kommen standardmäßig nur die Eltern infrage.
-- **[Optionaler Face Blend](#optional-face-blend)** · Mit `Enabled=1` unter `[Blending]` kannst du die Gesichtszüge von zwei Verwandten per Schieberegler mischen. Mit `Enabled=0` wählst du wieder eine Person pro Merkmal.
-- **[Geschlecht](#gender)** · Behalte die Auswahl des Spiels bei oder ändere sie für das jeweilige Baby.
-- **[Haare](#hair-color) und [Augen](#eye-color)** · Wähle je ein Gen von beiden Eltern. Bei gleicher Dominanz kannst du entscheiden, welche Farbe sichtbar wird.
-- **[Haut](#skin-color)** · Der Regler wählt den nächstgelegenen verfügbaren Hautton. Vererbbare [Alien- und Sonderhäute](#alien-and-special-skins) stehen gegebenenfalls separat zur Auswahl.
-
-**Installation**
+### Installation unter Windows
 
 1. Schließe das Spiel. Sichere deine Nachbarschaft und deine persönlichen Einstellungen. Lade die [ZIP für deine Spielversion](#download--windows-x86) herunter. Unterstützt werden die Ultimate Collection und EA App / Origin Legacy. Steam Legacy wird nicht unterstützt.
-2. Entferne ältere Genesis-Module sowie separate Kopien von Independent Face Inheritance, BirthChoice und BabyGenderChoice aus dem Ordner des ASI-Loaders.
-3. Entpacke alle vier ASI-Dateien und die INI in diesen Ordner. Behalte die Dateinamen bei. Die Dialoge folgen der Spielsprache.
+2. Kopiere **nur die gewünschten ASI-Dateien** und **eine** `MishkaMidsummer_Genesis.ini` in den Ordner deines ASI-Loaders. Behalte die Dateinamen bei. Wenn du bereits eine eigene INI nutzt, kannst du sie weiterverwenden.
+3. Entferne beim Update alte oder doppelte Module und Diagnoseversionen. Achte auf eine einzige Kopie von Independent Face Inheritance. Falls du `GenderChoice` installierst, entferne separate Kopien von BirthChoice oder BabyGenderChoice.
+4. Die Dialoge folgen der Spielsprache. Starte das Spiel nach Änderungen an der INI neu.
 
-**Update von 0.11.0** · Behalte deine ASIs und setze in `MishkaMidsummer_Genesis.ini` unter `[Blending]` den Wert `Enabled=0`. Starte das Spiel danach neu. Deine übrigen Einstellungen bleiben erhalten.
+**Update von 0.11.0** · Behalte die ASIs, die du nutzt. Für die einfache Gesichtsauswahl setze in deiner bisherigen INI unter `[Blending]` den Wert `Enabled=0`. Deine übrigen Einstellungen bleiben erhalten.
 
 ---
 
